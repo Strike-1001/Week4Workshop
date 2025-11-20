@@ -1,0 +1,146 @@
+Part A: Research on How Constructors Help in Software Development
+1. Introduction to Constructors
+
+A constructor is a special method in object-oriented programming that is automatically called when an object is created. The main purpose of constructors is to initialize the object’s fields, set default values, and prepare the object for use.
+
+2. How Constructors Contribute to Software Development
+a) Object Initialization
+
+Constructors ensure that every object starts in a valid and predictable state.
+Without a constructor, programs can end up with null or uninitialized values, causing errors later.
+
+Example:
+When making a Player object, the constructor can set the starting health, level and name.
+
+b) Code Reliability
+
+Constructors help enforce required inputs.
+A parameterized constructor forces the user to pass necessary data before the object can be used.
+
+This reduces bugs and increases program reliability.
+
+c) Maintainability
+
+If initialization logic needs to be changed, it is done in one place — the constructor — making the code cleaner and easier to maintain.
+
+When developers modify or update an object’s setup, they only modify the constructor logic.
+
+3. Real-World Use Cases of Constructors
+a) Database Connections
+
+When connecting to a database, the constructor initializes:
+
+Connection string
+
+Credentials
+
+Initial setup parameters
+
+public Database(string connectionString) { ... }
+
+
+This ensures database access is correctly configured before use.
+
+b) Game Development (Player & Enemy Initialization)
+
+Games often use constructors to initialize character stats:
+
+Health
+
+Level
+
+Attack power
+
+Name
+
+Player p = new Player("Warrior", 10, 100);
+
+
+This guarantees every character is created with valid stats.
+
+c) API Client Initialization
+
+APIs require:
+
+Base URL
+
+API key
+
+Authorization setup
+
+Constructors ensure all required details are provided before the API is called.
+
+4. Resources Used
+
+Microsoft C# Documentation (docs.microsoft.com)
+
+W3Schools C# Constructors Tutorial
+
+GeeksForGeeks – OOP in C#
+
+
+
+
+==============================================================================================
+
+
+Part B: Research on an OOP Principle – Encapsulation
+1. What is Encapsulation?
+
+Encapsulation is an OOP principle where data (fields) and methods are wrapped together inside a class, and direct access to the data is restricted using access modifiers (private, public).
+
+This protects sensitive data from being changed incorrectly.
+
+2. Classes and Objects
+
+A class is a blueprint or template.
+
+An object is an actual instance created from that blueprint.
+
+Example:
+
+class Student { }
+Student s = new Student();
+
+3. How Encapsulation Helps
+a) Security of Data
+
+By keeping fields private, the class controls how data is accessed or modified.
+
+Example:
+
+private int balance;
+
+
+This prevents unwanted modification.
+
+b) Cleaner and Controlled Code
+
+You expose only necessary functions, reducing misuse.
+
+4. Examples of Encapsulation in Practice
+
+Example 1 – Bank Account
+
+public class BankAccount
+{
+    private double balance;
+
+    public void Deposit(double amount)
+    {
+        balance += amount;
+    }
+}
+
+
+The balance cannot be accessed directly, increasing security.
+
+Example 2 – Student Profile
+
+private string name;
+
+public string GetName() => name;
+public void SetName(string value) => name = value;
+
+
+Only controlled access is allowed.
